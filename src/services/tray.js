@@ -9,6 +9,7 @@ function createTray(ctx) {
 
   const contextMenu = Menu.buildFromTemplate([
     { label: 'Open', click: () => ctx.showMainWindow() },
+    { label: 'Summon Flins', click: () => ctx.summonPet() },
     { label: 'Quit', click: () => ctx.quitApp() },
   ]);
   ctx.tray.setContextMenu(contextMenu);

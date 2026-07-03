@@ -872,6 +872,24 @@ body {
   margin-bottom: 12px;
 }
 
+.book-form-body .form-field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.book-form-body .form-field-half {
+  flex: 1 1 50%;
+  min-width: 0;
+}
+
+.book-form-body .form-field-row.date-hidden .form-field-half:first-child {
+  flex: 1 1 100%;
+}
+
+.book-form-body .form-field-row .form-field-half.hidden {
+  display: none;
+}
+
 .book-form-body .form-field label {
   display: block;
   font-size: 16px;
@@ -1237,6 +1255,19 @@ body {
   font-size: 14px;
   color: #8a8078;
   margin-top: 2px;
+}
+
+.book-achievement-row .achievement-datetime-edit {
+  margin-top: 2px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #6a5e59;
+  background: #f5f0e8;
+  border: 1px solid #c9bfb5;
+  border-radius: 4px;
+  padding: 4px 6px;
+  max-width: 100%;
+  -webkit-app-region: no-drag;
 }
 
 .book-achievement-row .row-hover-actions {

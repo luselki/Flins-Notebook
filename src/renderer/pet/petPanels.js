@@ -118,17 +118,17 @@
         <div id="panel-simple-fields">
           <div class="pet-panel-field">
             <span class="pet-panel-field-label">Duration</span>
-            ${durationPickerHtml('timer', { hours: 0, minutes: 25, seconds: 0 })}
+            ${durationPickerHtml('timer', { hours: 0, minutes: 0, seconds: 0 })}
           </div>
         </div>
         <div id="panel-pomo-fields" class="hidden">
           <div class="pet-panel-field">
             <span class="pet-panel-field-label">Work</span>
-            ${durationPickerHtml('work', { hours: 0, minutes: 25, seconds: 0 })}
+            ${durationPickerHtml('work', { hours: 0, minutes: 0, seconds: 0 })}
           </div>
           <div class="pet-panel-field">
             <span class="pet-panel-field-label">Break</span>
-            ${durationPickerHtml('break', { hours: 0, minutes: 5, seconds: 0 })}
+            ${durationPickerHtml('break', { hours: 0, minutes: 0, seconds: 0 })}
           </div>
           <div class="pet-panel-field">
             <label for="panel-pomo-cycles">Cycles</label>

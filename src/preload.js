@@ -18,6 +18,7 @@ contextBridge.exposeInMainWorld('api', {
   remindersDelete: (id) => ipcRenderer.invoke('reminders:delete', id),
   achievementsList: () => ipcRenderer.invoke('achievements:list'),
   achievementsCreate: (input) => ipcRenderer.invoke('achievements:create', input),
+  achievementsUpdate: (id, input) => ipcRenderer.invoke('achievements:update', id, input),
   achievementsDelete: (id) => ipcRenderer.invoke('achievements:delete', id),
   getDailyAffirmation: () => ipcRenderer.invoke('flins:getDailyAffirmation'),
   settingsGet: () => ipcRenderer.invoke('settings:get'),

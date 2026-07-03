@@ -16,6 +16,17 @@ let progressFraction;
 let progressLabel;
 let affirmationEl;
 let listEl;
+let editingId = null;
+
+function toDatetimeLocalValue(epochMs) {
+  const d = new Date(epochMs);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  const h = String(d.getHours()).padStart(2, '0');
+  const min = String(d.getMinutes()).padStart(2, '0');
+  return `${y}-${m}-${day}T${h}:${min}`;
+}
 
 async function loadIcon(img) {
   if (!img?.dataset?.icon) return;
@@ -44,6 +55,62 @@ function renderLevelSummary(total) {
   }
 }
 
+function startAchievementTimeEdit(item, achievement) {
+  if (editingId) return;
+  editingId = achievement.id;
+
+  const dateEl = item.querySelector('.date');
+  const actionsEl = item.querySelector('.row-hover-actions');
+  const input = document.createElement('input');
+  input.type = 'datetime-local';
+  input.className = 'achievement-datetime-edit';
+  input.value = toDatetimeLocalValue(achievement.completedAt);
+  dateEl.replaceWith(input);
+  actionsEl.classList.add('hidden');
+  input.focus();
+
+  const finishEdit = async (save) => {
+    if (editingId !== achievement.id) return;
+    editingId = null;
+
+    if (save) {
+      const completedAt = new Date(input.value).getTime();
+      if (!Number.isFinite(completedAt)) {
+        await loadAchievements();
+        return;
+      }
+      try {
+        await window.api.achievementsUpdate(achievement.id, { completedAt });
+      } catch (err) {
+        console.error('Update achievement time failed:', err);
+      }
+    }
+
+    await loadAchievements();
+  };
+
+  input.addEventListener('change', () => {
+    finishEdit(true).catch((err) => console.error('Save achievement time failed:', err));
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      finishEdit(true).catch((err) => console.error('Save achievement time failed:', err));
+    }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      finishEdit(false).catch((err) => console.error('Cancel achievement edit failed:', err));
+    }
+  });
+  input.addEventListener('blur', () => {
+    setTimeout(() => {
+      if (editingId === achievement.id) {
+        finishEdit(false).catch((err) => console.error('Cancel achievement edit failed:', err));
+      }
+    }, 150);
+  });
+}
+
 function renderAchievementItem(achievement) {
   const item = document.createElement('div');
   item.className = 'book-achievement-row';
@@ -54,11 +121,19 @@ function renderAchievementItem(achievement) {
       <div class="date">${formatDateTime(achievement.completedAt)}</div>
     </div>
     <div class="row-hover-actions">
+      <button class="reminders-icon-btn row-edit-btn" type="button" aria-label="Edit achievement time">
+        <img data-icon="Icons/icon_edit.svg" alt="">
+      </button>
       <button class="reminders-icon-btn row-delete-btn" type="button" aria-label="Delete achievement">
         <img data-icon="Icons/icon_delete.svg" alt="">
       </button>
     </div>
   `;
+
+  item.querySelector('.row-edit-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    startAchievementTimeEdit(item, achievement);
+  });
 
   item.querySelector('.row-delete-btn').addEventListener('click', (e) => {
     e.stopPropagation();
@@ -78,6 +153,7 @@ async function loadAffirmation() {
 }
 
 async function loadAchievements() {
+  editingId = null;
   const achievements = await window.api.achievementsList();
   const sorted = [...achievements].sort((a, b) => b.completedAt - a.completedAt);
 

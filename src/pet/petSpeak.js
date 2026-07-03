@@ -4,7 +4,8 @@ function getPetName(settings) {
 }
 
 function formatReminderSpeech(settings, reminder) {
-  return `${getPetName(settings)}, it is time for ${reminder.title} !`;
+  const { formatReminderLine } = require('../reminderSpeechFormats');
+  return formatReminderLine(reminder.speechFormat, getPetName(settings), reminder.title);
 }
 
 function formatPreAlertSpeech(settings, reminder, minutes) {

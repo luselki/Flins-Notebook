@@ -1,6 +1,7 @@
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
+const { DEFAULT_REMINDER_SPEECH_FORMAT, normalizeReminderSpeechFormat } = require('../reminderSpeechFormats');
 
 function clampPlayCount(value) {
   const count = Number(value);
@@ -16,6 +17,7 @@ function normalizeReminder(reminder) {
     days: Array.isArray(reminder.days) ? reminder.days : [],
     skippedDates: Array.isArray(reminder.skippedDates) ? reminder.skippedDates : [],
     preAlertMinutes: Number.isFinite(preAlert) && preAlert > 0 ? Math.round(preAlert) : 0,
+    speechFormat: normalizeReminderSpeechFormat(reminder.speechFormat),
   };
 }
 
@@ -88,6 +90,7 @@ function createReminderStore(store, defaults) {
           enabled: input.enabled !== false,
           skippedDates: [],
           preAlertMinutes: input.preAlertMinutes ? Math.max(0, Math.round(Number(input.preAlertMinutes))) : 0,
+          speechFormat: normalizeReminderSpeechFormat(input.speechFormat),
           lastFiredAt: null,
           lastPreAlertFiredAt: null,
           createdAt: Date.now(),
@@ -110,6 +113,9 @@ function createReminderStore(store, defaults) {
           playCount: input.playCount !== undefined
             ? clampPlayCount(input.playCount)
             : clampPlayCount(data.reminders[index].playCount),
+          speechFormat: input.speechFormat !== undefined
+            ? normalizeReminderSpeechFormat(input.speechFormat)
+            : normalizeReminderSpeechFormat(data.reminders[index].speechFormat),
         };
         data.reminders[index] = updated;
         return data;
@@ -146,6 +152,25 @@ function createAchievementStore(store) {
         return data;
       });
       return created;
+    },
+    update(id, input) {
+      let updated = null;
+      store.update((data) => {
+        const index = data.achievements.findIndex((a) => a.id === id);
+        if (index === -1) return data;
+        updated = {
+          ...data.achievements[index],
+          ...input,
+          id,
+          name: input.name !== undefined ? input.name.trim() : data.achievements[index].name,
+          completedAt: input.completedAt !== undefined
+            ? Number(input.completedAt)
+            : data.achievements[index].completedAt,
+        };
+        data.achievements[index] = updated;
+        return data;
+      });
+      return updated;
     },
     delete(id) {
       let deleted = false;

@@ -16,6 +16,7 @@ function registerDataIpc(dataStore, getMainWindow, hooks = {}) {
     }
     return created;
   });
+  ipcMain.handle('achievements:update', (_event, id, input) => dataStore.achievements.update(id, input));
   ipcMain.handle('achievements:delete', (_event, id) => dataStore.achievements.delete(id));
 
   ipcMain.handle('settings:get', () => dataStore.settings.get());

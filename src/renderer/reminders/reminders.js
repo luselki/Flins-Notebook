@@ -25,6 +25,16 @@ const REPEAT_LABELS = {
   custom: 'Custom',
 };
 
+const REMINDER_SPEECH_FORMATS = [
+  { id: 'dont-forget', label: "{Name}, don't forget to {Reminder}" },
+  { id: 'remember', label: '{Name}, remember to {Reminder}' },
+  { id: 'planned', label: '{Name}, you planned to {Reminder}' },
+  { id: 'good-time', label: '{Name}, I think now is a good time to {Reminder}' },
+  { id: 'coming-up', label: '{Name}, {Reminder} is coming up' },
+];
+
+const DEFAULT_REMINDER_SPEECH_FORMAT = 'dont-forget';
+
 let reminders = [];
 let listMode = 'day';
 let weekOffset = 0;
@@ -39,8 +49,10 @@ let formPanel;
 let listPanel;
 let formTitle;
 let titleInput;
+let speechFormatSelect;
 let timeInput;
 let repeatSelect;
+let datetimeRow;
 let dateField;
 let dateInput;
 let daysField;
@@ -159,6 +171,14 @@ function repeatSummary(reminder) {
   return REPEAT_LABELS[reminder.repeat] || reminder.repeat;
 }
 
+function buildSpeechFormatSelect() {
+  if (!speechFormatSelect) return;
+  speechFormatSelect.innerHTML = REMINDER_SPEECH_FORMATS.map(
+    (format) => `<option value="${format.id}">${escapeHtml(format.label)}</option>`,
+  ).join('');
+  speechFormatSelect.value = DEFAULT_REMINDER_SPEECH_FORMAT;
+}
+
 function buildDayPicker() {
   daysContainer.innerHTML = DAY_SHORT.map((label, index) => `
     <label>
@@ -182,7 +202,11 @@ function setSelectedDays(days) {
 
 function updateConditionalFields() {
   const repeat = repeatSelect.value;
-  dateField.classList.toggle('hidden', repeat !== 'once');
+  const showDate = repeat === 'once';
+  dateField.classList.toggle('hidden', !showDate);
+  if (datetimeRow) {
+    datetimeRow.classList.toggle('date-hidden', !showDate);
+  }
   daysField.classList.toggle('hidden', repeat !== 'weekly' && repeat !== 'custom');
 }
 
@@ -235,6 +259,9 @@ function resetForm() {
   editingId = null;
   formSoundPath = '';
   titleInput.value = '';
+  if (speechFormatSelect) {
+    speechFormatSelect.value = DEFAULT_REMINDER_SPEECH_FORMAT;
+  }
   timeInput.value = '';
   repeatSelect.value = 'once';
   dateInput.value = formatDate(new Date());
@@ -251,6 +278,9 @@ function fillForm(reminder) {
   editingId = reminder.id;
   formSoundPath = reminder.soundPath || '';
   titleInput.value = reminder.title;
+  if (speechFormatSelect) {
+    speechFormatSelect.value = reminder.speechFormat || DEFAULT_REMINDER_SPEECH_FORMAT;
+  }
   timeInput.value = reminder.time;
   repeatSelect.value = reminder.repeat;
   dateInput.value = reminder.date || formatDate(new Date());
@@ -482,6 +512,7 @@ async function saveReminder() {
 
   const payload = {
     title: titleInput.value,
+    speechFormat: speechFormatSelect?.value || DEFAULT_REMINDER_SPEECH_FORMAT,
     time: timeInput.value,
     repeat,
     days: repeat === 'weekly' || repeat === 'custom' ? getSelectedDays() : [],
@@ -514,8 +545,10 @@ function initReminders() {
   listPanel = document.getElementById('reminders-list-panel');
   formTitle = document.getElementById('form-title');
   titleInput = document.getElementById('reminder-title');
+  speechFormatSelect = document.getElementById('reminder-speech-format');
   timeInput = document.getElementById('reminder-time');
   repeatSelect = document.getElementById('reminder-repeat');
+  datetimeRow = document.getElementById('reminder-datetime-row');
   dateField = document.getElementById('reminder-date-field');
   dateInput = document.getElementById('reminder-date');
   daysField = document.getElementById('reminder-days-field');
@@ -541,6 +574,7 @@ function initReminders() {
   }
 
   buildDayPicker();
+  buildSpeechFormatSelect();
   dateInput.value = formatDate(new Date());
   playCountInput.value = '1';
   updateConditionalFields();

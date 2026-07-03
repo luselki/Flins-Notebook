@@ -102,8 +102,18 @@
                   <input id="reminder-title" type="text" required placeholder="What to remember">
                 </div>
                 <div class="form-field">
-                  <label for="reminder-time">Time</label>
-                  <input id="reminder-time" type="time" required>
+                  <label for="reminder-speech-format">Reminder line</label>
+                  <select id="reminder-speech-format"></select>
+                </div>
+                <div class="form-field form-field-row" id="reminder-datetime-row">
+                  <div class="form-field-half">
+                    <label for="reminder-time">Time</label>
+                    <input id="reminder-time" type="time" required>
+                  </div>
+                  <div class="form-field-half" id="reminder-date-field">
+                    <label for="reminder-date">Date</label>
+                    <input id="reminder-date" type="date">
+                  </div>
                 </div>
                 <div class="form-field">
                   <label for="reminder-repeat">Repeat</label>
@@ -115,10 +125,6 @@
                     <option value="weekly">Weekly</option>
                     <option value="custom">Custom days</option>
                   </select>
-                </div>
-                <div id="reminder-date-field" class="form-field">
-                  <label for="reminder-date">Date</label>
-                  <input id="reminder-date" type="date">
                 </div>
                 <div id="reminder-days-field" class="form-field hidden">
                   <label>Days</label>
