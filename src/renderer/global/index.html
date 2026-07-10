@@ -245,12 +245,29 @@
     </div>
   </div>
 
+  <div id="update-popup-overlay" class="update-popup-overlay hidden" aria-hidden="true">
+    <div class="update-popup-card" role="dialog" aria-labelledby="update-popup-title" aria-modal="true">
+      <h2 id="update-popup-title" class="update-popup-title">New update is out!</h2>
+      <p id="update-popup-body" class="update-popup-body">
+        Version <span id="update-popup-version"></span> is available. Install it now, or let Flins update after you close the app.
+      </p>
+      <div id="update-popup-actions" class="update-popup-actions">
+        <button id="update-popup-now" class="update-popup-btn update-popup-btn-primary" type="button">Update now</button>
+        <button id="update-popup-later" class="update-popup-btn update-popup-btn-outline" type="button">Update on close</button>
+      </div>
+      <p id="update-popup-progress" class="update-popup-progress" hidden>
+        Downloading… <span id="update-popup-percent">0</span>%
+      </p>
+    </div>
+  </div>
+
   <script src="../../utils/bookLayout.js"></script>
   <script src="sfx.js"></script>
   <script src="shared.js" defer></script>
   <script src="../home/home.js" defer></script>
   <script src="../reminders/reminders.js" defer></script>
   <script src="../achievements/achievements.js" defer></script>
+  <script src="updatePopup.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

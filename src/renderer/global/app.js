@@ -367,6 +367,7 @@ async function bootstrap() {
     runInit('home', () => window.initHome?.());
     runInit('reminders', () => window.initReminders?.());
     runInit('achievements', () => window.initAchievements?.());
+    runInit('updatePopup', () => window.initUpdatePopup?.());
   } catch (err) {
     console.error('Bootstrap failed:', err);
     setBookShell(false);

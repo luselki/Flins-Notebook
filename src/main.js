@@ -13,6 +13,7 @@ const { initAudioService } = require('./services/audioService');
 const { initPetService } = require('./services/petService');
 const { initReminderService } = require('./services/reminderService');
 const { initTray } = require('./services/tray');
+const { initUpdater } = require('./services/updaterService');
 const { registerPetIpc } = require('./ipc/petHandlers');
 const { registerWindowIpc } = require('./ipc/windowHandlers');
 
@@ -66,6 +67,7 @@ if (!gotSingleInstanceLock) {
         console.error('Failed to create pet window:', err);
       }
       ctx.startReminderScheduler();
+      initUpdater(ctx);
 
       app.on('activate', () => {
         ctx.showMainWindow();

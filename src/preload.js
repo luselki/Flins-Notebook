@@ -34,3 +34,19 @@ contextBridge.exposeInMainWorld('api', {
     ipcRenderer.on('book:open', () => callback());
   },
 });
+
+function subscribe(channel, callback) {
+  const listener = (_event, payload) => callback(payload);
+  ipcRenderer.on(channel, listener);
+  return () => ipcRenderer.removeListener(channel, listener);
+}
+
+contextBridge.exposeInMainWorld('updater', {
+  onAvailable: (cb) => subscribe('update:available', cb),
+  onProgress: (cb) => subscribe('update:progress', cb),
+  onDownloaded: (cb) => subscribe('update:downloaded', cb),
+  onError: (cb) => subscribe('update:error', cb),
+  installNow: () => ipcRenderer.invoke('update:install-now'),
+  installOnQuit: () => ipcRenderer.invoke('update:install-on-quit'),
+  dismiss: () => ipcRenderer.invoke('update:dismiss'),
+});
