@@ -8,6 +8,7 @@ const {
   PET_DEFAULT_FORM,
   PET_FORM_ASSETS,
   PET_MAX_SIZE,
+  APP_ICON,
 } = require('../app/constants');
 
 function readGifDimensions(imagePath) {
@@ -78,6 +79,8 @@ function resolvePetImageSrc(spriteFileName) {
 }
 
 function getAppIcon() {
+  const fromIco = nativeImage.createFromPath(APP_ICON);
+  if (!fromIco.isEmpty()) return fromIco;
   return nativeImage.createFromPath(PET_IDLE_IMAGE);
 }
 

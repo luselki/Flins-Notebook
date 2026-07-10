@@ -35,11 +35,17 @@
       "target": [
         "nsis"
       ],
-      "signAndEditExecutable": false
+      "icon": "assets/flins/flins_notes.ico",
+      "signAndEditExecutable": true
     },
     "nsis": {
-      "oneClick": true,
-      "perMachine": false
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/flins/flins_notes.ico",
+      "uninstallerIcon": "assets/flins/flins_notes.ico"
     }
   },
   "devDependencies": {

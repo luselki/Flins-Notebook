@@ -203,7 +203,6 @@
       confirmBtn.textContent = 'Save';
       bodyEl.innerHTML = `
         <div class="pet-panel-field">
-          <label for="panel-pin-message">Message above pet</label>
           <textarea id="panel-pin-message" rows="3" maxlength="120" placeholder="Pinned text stays visible">${escapeAttr(initial.message || '')}</textarea>
         </div>
       `;
