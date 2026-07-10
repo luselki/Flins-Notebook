@@ -276,14 +276,14 @@ function showPetContextMenu(ctx) {
       ],
     },
     {
-      label: 'Dismiss',
-      click: () => dismissPet(ctx),
-    },
-    {
-      label: 'Stay on seme ( ◠‿◠ )',
+      label: 'Stay on top',
       type: 'checkbox',
       checked: ctx.petAlwaysOnTop,
       click: (menuItem) => ctx.setPetAlwaysOnTop(menuItem.checked),
+    },
+    {
+      label: 'Dismiss',
+      click: () => dismissPet(ctx),
     },
     { type: 'separator' },
     {

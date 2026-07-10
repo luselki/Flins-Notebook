@@ -34,7 +34,7 @@
   --book-form-width: 456px;
   --book-form-left: calc(var(--book-content-left) + var(--book-content-width) - var(--book-form-width));
   --book-page-right: calc(var(--book-page-left) + var(--book-page-width));
-  --win-chrome-top: calc(var(--book-page-top) - 120px);
+  --win-chrome-top: calc(var(--book-page-top) - 110px);
   --win-chrome-right: calc(1445px - var(--book-page-right) + 50px);
   --win-mark-gap: 24px;
   --win-tab-icon-offset-y: -20px;
@@ -158,8 +158,8 @@ body {
 }
 
 .book-stage-top {
-  left: 50%;
-  top: 50%;
+  left: 49.5%;
+  top: 50.5%;
   width: 1211px;
   height: 808px;
   transform: translate(-50%, -50%);
