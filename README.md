@@ -25,6 +25,7 @@ A book-themed reminder and planner app with a Flins desktop pet.
 - UI made in Figma
 - Flins drawn in Clip Studio Paint and animated in Spine 2D
 - Flins stickers and lantern: miHoYo
+- Built with Electron
 
 ## **How to Run:** 
 1. Download the exe [here](https://github.com/kattoren/Flins-Notebook/releases/tag/v0.1.0)
