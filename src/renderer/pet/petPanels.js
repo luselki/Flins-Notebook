@@ -187,12 +187,11 @@
         };
       };
     } else if (type === 'name') {
-      titleEl.textContent = 'What do you want Flins to call you?';
+      titleEl.textContent = 'What should Flins call you?';
       confirmBtn.textContent = 'Save';
       bodyEl.innerHTML = `
         <div class="pet-panel-field">
-          <label for="panel-pet-name">Name</label>
-          <input id="panel-pet-name" type="text" maxlength="40" placeholder="What should Flins call you?" value="${escapeAttr(initial.name || '')}">
+          <input id="panel-pet-name" type="text" maxlength="40" placeholder="Enter your name" value="${escapeAttr(initial.name || '')}">
         </div>
       `;
       onConfirm = () => ({
@@ -203,7 +202,7 @@
       confirmBtn.textContent = 'Save';
       bodyEl.innerHTML = `
         <div class="pet-panel-field">
-          <textarea id="panel-pin-message" rows="3" maxlength="120" placeholder="Pinned text stays visible">${escapeAttr(initial.message || '')}</textarea>
+          <textarea id="panel-pin-message" rows="3" maxlength="120" placeholder="Enter your message here, it will appear above Flins at all times!">${escapeAttr(initial.message || '')}</textarea>
         </div>
       `;
       onConfirm = () => ({
