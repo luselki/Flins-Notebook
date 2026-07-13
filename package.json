@@ -1,7 +1,7 @@
 {
   "name": "flins-notes",
-  "version": "1.0.0",
-  "description": "Flins-themed Windows desktop productivity app with desktop pet",
+  "version": "1.0.1",
+  "description": "Flins-themed productivity app with desktop pet",
   "author": "Kattoren",
   "main": "src/main.js",
   "scripts": {
