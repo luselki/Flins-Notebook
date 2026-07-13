@@ -35,7 +35,7 @@
   --win-chrome-top: calc(var(--book-page-top) - 110px);
   --win-chrome-right: calc(1445px - var(--book-page-right) + 50px);
   --win-mark-gap: 24px;
-  --win-tab-icon-offset-y: -20px;
+  --win-tab-icon-offset-y: -1px;
   --home-right-left: calc(var(--book-content-left) + var(--book-content-split-width) + 70px);
 }
 
@@ -380,15 +380,15 @@ body {
   top: var(--win-chrome-top);
   right: var(--win-chrome-right);
   width: calc(var(--mark-vertical-w) * 2 + var(--win-mark-gap));
-  height: calc(120px - var(--mark-vertical-crop));
-  z-index: 45;
+  height: var(--mark-vertical-h);
+  z-index: 55;
 }
 
 .win-tab-btn {
   position: absolute;
-  top: 20;
-  width: 55px;
-  height: calc(180px - var(--mark-vertical-crop));
+  top: 0;
+  width: var(--mark-vertical-w);
+  height: var(--mark-vertical-h);
   border: none;
   background: transparent;
   cursor: pointer;
